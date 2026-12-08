@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-page="apps">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title.apps">Products — AQLYTH</title>
+  <meta name="description" content="Current products from AQLYTH: Vidia and WorkMimo." data-i18n-attr="content" data-i18n="meta.desc.apps">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/icons/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Products — AQLYTH" data-i18n-attr="content" data-i18n="meta.title.apps">
+  <meta property="og:description" content="Current products from AQLYTH: Vidia and WorkMimo." data-i18n-attr="content" data-i18n="meta.desc.apps">
+  <meta property="og:url" content="https://achrafayaou.github.io/AQLYTH/apps/">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script>
+    (function () {
+      var STORAGE_KEY = 'aqlyth-theme';
+      var html = document.documentElement;
+      var stored = null;
+      try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      var theme = (stored === 'light' || stored === 'dark' || stored === 'system') ? stored : 'system';
+      html.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../" aria-label="AQLYTH">
+      <span class="mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="var(--bg-secondary)" stroke="var(--surface-border)"/>
+          <path d="M8 8v18m6-18L14 26m6-18v12" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="wordmark">AQLYTH</span>
+    </a>
+
+    <nav class="desktop-nav" id="desktopNav">
+      <a href="../" data-i18n="nav.home">Home</a>
+      <a href="./" data-i18n="nav.products">Products</a>
+      <a href="../about.html" data-i18n="nav.about">About</a>
+      <a href="../contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="header-controls">
+      <button class="lang-toggle" id="langToggle" data-i18n="lang.switcher" type="button">English</button>
+      <select class="theme-select" id="themeSelect" aria-label="Appearance mode">
+        <option value="light" data-i18n="theme.light">Light</option>
+        <option value="dark" data-i18n="theme.dark">Dark</option>
+        <option value="system" data-i18n="theme.system">System</option>
+      </select>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 data-i18n="products.title">Our Products</h2>
+        <p data-i18n="products.intro">Current products from AQLYTH.</p>
+      </div>
+      <div class="section-body grid products-grid">
+        <!-- Vidia -->
+        <article class="product-card">
+          <span class="category" data-i18n="vidia.category">Android Video Player</span>
+          <h3 data-i18n="vidia.title">Vidia</h3>
+          <p data-i18n="vidia.description">A simple and smooth video viewing experience.</p>
+          <div class="links">
+            <a href="vidia/" data-i18n="links.productPage">Product page</a>
+            <a href="vidia/privacy.html" data-i18n="links.privacy">Privacy Policy</a>
+            <a href="vidia/ads.html" data-i18n="links.ads">Ads Information</a>
+          </div>
+        </article>
+        <!-- WorkMimo -->
+        <article class="product-card">
+          <span class="category" data-i18n="workmimo.category">Work Journal &amp; Productivity</span>
+          <h3 data-i18n="workmimo.title">WorkMimo</h3>
+          <p data-i18n="workmimo.description">A practical work journal designed to help organize daily work, hours, income, and expenses.</p>
+          <div class="links">
+            <a href="workmimo/" data-i18n="links.productPage">Product page</a>
+            <a href="workmimo/privacy.html" data-i18n="links.privacy">Privacy Policy</a>
+            <span class="draft-tag" data-i18n="draft.title">Draft — Under Review</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span data-i18n="footer.copyright">© 2026 AQLYTH. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile menu panel -->
+<div class="mobile-backdrop" id="mobileBackdrop"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <div class="container">
+    <a href="../" data-i18n="nav.home">Home</a>
+    <a href="./" data-i18n="nav.products">Products</a>
+    <a href="../about.html" data-i18n="nav.about">About</a>
+    <a href="../contact.html" data-i18n="nav.contact">Contact</a>
+    <div class="controls">
+      <button class="lang-toggle" id="mobileLangToggle" data-i18n="lang.switcher" type="button">English</button>
+      <select class="theme-select" id="mobileThemeSelect" aria-label="Appearance mode">
+        <option value="light" data-i18n="theme.light">Light</option>
+        <option value="dark" data-i18n="theme.dark">Dark</option>
+        <option value="system" data-i18n="theme.system">System</option>
+      </select>
+    </div>
+  </div>
+</nav>
+
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script>
+  aqlyth.i18n.init();
+  aqlyth.theme.initUI();
+  aqlyth.nav.init();
+
+  var langEls = document.querySelectorAll('#langToggle, #mobileLangToggle');
+  var themeEls = document.querySelectorAll('#themeSelect, #mobileThemeSelect');
+
+  function syncLangUI() {
+    var label = aqlyth.i18n.get(aqlyth.i18n.currentLang(), 'lang.switcher');
+    langEls.forEach(function (el) { el.textContent = label; });
+  }
+
+  langEls.forEach(function (el) {
+    el.addEventListener('click', function () {
+      var next = aqlyth.i18n.currentLang() === 'en' ? 'ar' : 'en';
+      aqlyth.i18n.setLang(next);
+      syncLangUI();
+    });
+  });
+
+  themeEls.forEach(function (el) {
+    el.addEventListener('change', function () {
+      themeEls.forEach(function (other) { if (other !== el) { other.value = el.value; } });
+    });
+  });
+</script>
+
+</body>
+</html>

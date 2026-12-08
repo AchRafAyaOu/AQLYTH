@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-page="contact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title.contact">Contact AQLYTH</title>
+  <meta name="description" content="Get in touch with AQLYTH." data-i18n-attr="content" data-i18n="meta.desc.contact">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/icons/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact AQLYTH" data-i18n-attr="content" data-i18n="meta.title.contact">
+  <meta property="og:description" content="Get in touch with AQLYTH." data-i18n-attr="content" data-i18n="meta.desc.contact">
+  <meta property="og:url" content="https://achrafayaou.github.io/AQLYTH/contact.html">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    (function () {
+      var STORAGE_KEY = 'aqlyth-theme';
+      var html = document.documentElement;
+      var stored = null;
+      try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      var theme = (stored === 'light' || stored === 'dark' || stored === 'system') ? stored : 'system';
+      html.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./" aria-label="AQLYTH">
+      <span class="mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="var(--bg-secondary)" stroke="var(--surface-border)"/>
+          <path d="M8 8v18m6-18L14 26m6-18v12" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="wordmark">AQLYTH</span>
+    </a>
+
+    <nav class="desktop-nav" id="desktopNav">
+      <a href="./" data-i18n="nav.home">Home</a>
+      <a href="apps/" data-i18n="nav.products">Products</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="header-controls">
+      <button class="lang-toggle" id="langToggle" data-i18n="lang.switcher" type="button">English</button>
+      <select class="theme-select" id="themeSelect" aria-label="Appearance mode">
+        <option value="light" data-i18n="theme.light">Light</option>
+        <option value="dark" data-i18n="theme.dark">Dark</option>
+        <option value="system" data-i18n="theme.system">System</option>
+      </select>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 data-i18n="contact.title">Contact</h2>
+      </div>
+      <div class="section-body">
+        <div class="contact-text" style="max-width: 700px; margin: 0 auto;">
+          <p data-i18n="contact.intro">Have a question, feedback, or an idea? Get in touch.</p>
+        </div>
+        <div class="contact-actions" style="justify-content: center;">
+          <a href="mailto:achraf_ayaou@outlook.com" class="btn btn-primary" data-i18n="contact.emailLabel">Email us</a>
+        </div>
+        <p style="margin-top: 14px; color: var(--text-secondary); font-size: 14px;" data-i18n-attr="content" data-i18n="contact.email">achraf_ayaou@outlook.com</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="AQLYTH">
+          <span class="mark" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="8" fill="var(--bg-secondary)" stroke="var(--surface-border)"/>
+              <path d="M8 8v18m6-18L14 26m6-18v12" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="wordmark">AQLYTH</span>
+        </a>
+        <p data-i18n="footer.description">AQLYTH is an independent software brand developing practical digital products with an emphasis on simplicity, usability, reliability, and thoughtful design.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.brand">Brand</h4>
+        <ul>
+          <li><a href="./" data-i18n="nav.home">Home</a></li>
+          <li><a href="apps/" data-i18n="nav.products">Products</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.products">Products</h4>
+        <ul>
+          <li><a href="apps/vidia/">Vidia</a></li>
+          <li><a href="apps/workmimo/">WorkMimo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.legal">Legal</h4>
+        <ul>
+          <li><a href="privacy.html" data-i18n="links.privacy">Privacy Policy (Vidia)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.copyright">© 2026 AQLYTH. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile menu panel -->
+<div class="mobile-backdrop" id="mobileBackdrop"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <div class="container">
+    <a href="./" data-i18n="nav.home">Home</a>
+    <a href="apps/" data-i18n="nav.products">Products</a>
+    <a href="about.html" data-i18n="nav.about">About</a>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    <div class="controls">
+      <button class="lang-toggle" id="mobileLangToggle" data-i18n="lang.switcher" type="button">English</button>
+      <select class="theme-select" id="mobileThemeSelect" aria-label="Appearance mode">
+        <option value="light" data-i18n="theme.light">Light</option>
+        <option value="dark" data-i18n="theme.dark">Dark</option>
+        <option value="system" data-i18n="theme.system">System</option>
+      </select>
+    </div>
+  </div>
+</nav>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/nav.js"></script>
+<script>
+  aqlyth.i18n.init();
+  aqlyth.theme.initUI();
+  aqlyth.nav.init();
+
+  var langEls = document.querySelectorAll('#langToggle, #mobileLangToggle');
+  var themeEls = document.querySelectorAll('#themeSelect, #mobileThemeSelect');
+
+  function syncLangUI() {
+    var label = aqlyth.i18n.get(aqlyth.i18n.currentLang(), 'lang.switcher');
+    langEls.forEach(function (el) { el.textContent = label; });
+  }
+
+  langEls.forEach(function (el) {
+    el.addEventListener('click', function () {
+      var next = aqlyth.i18n.currentLang() === 'en' ? 'ar' : 'en';
+      aqlyth.i18n.setLang(next);
+      syncLangUI();
+    });
+  });
+
+  themeEls.forEach(function (el) {
+    el.addEventListener('change', function () {
+      themeEls.forEach(function (other) { if (other !== el) { other.value = el.value; } });
+    });
+  });
+</script>
+
+</body>
+</html>

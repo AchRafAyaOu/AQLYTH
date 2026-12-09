@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#127a73">
+  <title>Privacy Policy — Dev Code</title>
+  <style>
+    :root {
+      --bg: #f7f9fa;
+      --card: #ffffff;
+      --text: #1a1f24;
+      --muted: #5f6b74;
+      --accent: #127a73;
+      --border: #e5eaed;
+      --radius: 12px;
+      --max-width: 720px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1517;
+        --card: #1a2227;
+        --text: #e6e8eb;
+        --muted: #9ca8af;
+        --accent: #14b8a6;
+        --border: #2a3439;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    [dir="rtl"] body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header { margin-bottom: 28px; text-align: center; }
+    header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    header .subtitle { color: var(--muted); font-size: 0.9rem; }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .lang-switch button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-switch button:hover { border-color: var(--accent); color: var(--accent); }
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    section h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    section p, section li { color: var(--text); margin-bottom: 8px; }
+    section p:last-child, section li:last-child { margin-bottom: 0; }
+    section ul { padding-inline-start: 22px; }
+    section li { margin-bottom: 6px; }
+    .highlight {
+      background: rgba(18, 122, 115, 0.08);
+      border-inline-start: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 480px) {
+      main { padding: 20px 14px 40px; }
+      section { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">Privacy Policy</h1>
+      <p class="subtitle" id="subtitle">Dev Code — Mobile HTML, CSS &amp; JS Editor</p>
+      <p class="subtitle" id="lastUpdated"></p>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button data-lang="en" type="button">English</button>
+        <button data-lang="ar" type="button">العربية</button>
+        <button data-lang="fr" type="button">Français</button>
+        <button data-lang="hi" type="button">हिन्दी</button>
+      </div>
+    </header>
+
+    <article id="content"></article>
+
+    <footer>
+      <p id="footerContact"></p>
+      <p>&copy; <span id="year"></span> Dev Code</p>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const LAST_UPDATED = "2026-12-09";
+    const CONTACT_EMAIL = "privacy@devcode.app"; // ← عدّله إلى بريدك الحقيقي
+
+    const DICT = {
+      en: {
+        dir: "ltr",
+        title: "Privacy Policy",
+        subtitle: "Dev Code — Mobile HTML, CSS &amp; JS Editor",
+        lastUpdated: "Last updated: December 9, 2026",
+        sections: [
+          {
+            title: "1. About This App",
+            body: [
+              "Dev Code is a mobile-first code editor that runs entirely in your browser. It lets you write HTML, CSS, and JavaScript, preview them live, and organize files in local projects — without requiring an account, an internet connection, or cloud sync."
+            ]
+          },
+          {
+            title: "2. Data We Collect",
+            body: [
+              '<div class="highlight"><strong>We collect nothing.</strong> Dev Code does not collect, transmit, or share any personal data.</div>',
+              "The app has no analytics, no tracking, no advertising identifiers, and no telemetry of any kind.",
+              "We do not use cookies, fingerprinting, or any other user-identification techniques."
+            ]
+          },
+          {
+            title: "3. Where Your Data Lives",
+            body: [
+              "All data you create — projects, files, code, and settings — is stored <strong>locally on your device</strong> using the browser's or WebView's built-in <code>localStorage</code>.",
+              "This data never leaves your device and is never transmitted to any server.",
+              "If you uninstall the app or clear its storage, this data is permanently deleted. Export a backup before doing so."
+            ]
+          },
+          {
+            title: "4. Backup and Restore",
+            body: [
+              "Dev Code provides a manual backup feature in <em>Settings → Backup</em>:",
+              '<ul><li><strong>Export entire workspace</strong> — downloads a ZIP file containing all your projects to your device.</li><li><strong>Import from ZIP</strong> — restores projects from a previously exported ZIP file.</li></ul>',
+              "These files are stored wherever you choose on your device and are never uploaded by us."
+            ]
+          },
+          {
+            title: "5. Third Parties",
+            body: [
+              "Dev Code does not integrate with any third-party analytics, advertising, or tracking services.",
+              "If a future version introduces advertising (such as Google AdMob), this policy will be updated and the update will be clearly announced in the app and on this page."
+            ]
+          },
+          {
+            title: "6. Children's Privacy",
+            body: [
+              "Dev Code does not knowingly collect any information from anyone, including children under 13 (or the equivalent age in your jurisdiction). Because no data is collected at all, the app is safe for users of all ages."
+            ]
+          },
+          {
+            title: "7. Your Rights",
+            body: [
+              "Because all data is stored locally on your device and we have no access to it, you have full control at all times. You can:",
+              '<ul><li>View and edit all data using the app.</li><li>Export a complete backup at any time.</li><li>Delete individual projects from the app.</li><li>Delete everything by clearing the app\'s storage or uninstalling it.</li></ul>'
+            ]
+          },
+          {
+            title: "8. Changes to This Policy",
+            body: [
+              "If we ever change this policy, the updated version will be posted on this page with a new \"Last updated\" date. We will not change the core promise: <strong>your data stays on your device.</strong>"
+            ]
+          },
+          {
+            title: "9. Contact",
+            body: [
+              'If you have any questions about this policy, please contact us at <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.'
+            ]
+          }
+        ],
+        footerContact: "For privacy inquiries: <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a>"
+      },
+
+      ar: {
+        dir: "rtl",
+        title: "سياسة الخصوصية",
+        subtitle: "Dev Code — محرر HTML وCSS وJS للجوال",
+        lastUpdated: "آخر تحديث: 9 ديسمبر 2026",
+        sections: [
+          {
+            title: "1. عن هذا التطبيق",
+            body: [
+              "Dev Code هو محرر أكواد مصمم للجوال يعمل بالكامل داخل متصفحك. يتيح لك كتابة HTML وCSS وJavaScript، ومعاينتها مباشرة، وتنظيم الملفات في مشاريع محلية — دون الحاجة إلى حساب أو اتصال بالإنترنت أو مزامنة سحابية."
+            ]
+          },
+          {
+            title: "2. البيانات التي نجمعها",
+            body: [
+              '<div class="highlight"><strong>لا نجمع أي شيء.</strong> لا يقوم Dev Code بجمع أو نقل أو مشاركة أي بيانات شخصية.</div>',
+              "لا يحتوي التطبيق على أي تحليلات أو تتبع أو معرّفات إعلانية أو قياسات من أي نوع.",
+              "لا نستخدم ملفات تعريف الارتباط أو البصمات الرقمية أو أي تقنيات أخرى لتحديد هوية المستخدمين."
+            ]
+          },
+          {
+            title: "3. أين تُخزَّن بياناتك",
+            body: [
+              "جميع البيانات التي تنشئها — المشاريع والملفات والأكواد والإعدادات — تُخزَّن <strong>محلياً على جهازك</strong> باستخدام <code>localStorage</code> المدمج في المتصفح أو WebView.",
+              "هذه البيانات لا تغادر جهازك أبداً ولا تُنقل إلى أي خادم.",
+              "إذا أزلت التطبيق أو مسحت بياناته، تُحذف هذه البيانات نهائياً. صدّر نسخة احتياطية قبل ذلك."
+            ]
+          },
+          {
+            title: "4. النسخ الاحتياطي والاستعادة",
+            body: [
+              "يوفر Dev Code ميزة نسخ احتياطي يدوية في <em>الإعدادات ← النسخ الاحتياطي</em>:",
+              '<ul><li><strong>تصدير مساحة العمل كاملة</strong> — يُنزّل ملف ZIP يحتوي كل مشاريعك إلى جهازك.</li><li><strong>استيراد من ZIP</strong> — يستعيد المشاريع من ملف ZIP سبق تصديره.</li></ul>',
+              "تُخزَّن هذه الملفات حيث تختار على جهازك، ولا نرفعها أبداً."
+            ]
+          },
+          {
+            title: "5. أطراف ثالثة",
+            body: [
+              "لا يتكامل Dev Code مع أي خدمات تحليلات أو إعلانات أو تتبع تابعة لجهات خارجية.",
+              "إذا قدّمت نسخة مستقبلية إعلانات (مثل Google AdMob)، ستُحدَّث هذه السياسة وسيُعلَن التحديث بوضوح داخل التطبيق وعلى هذه الصفحة."
+            ]
+          },
+          {
+            title: "6. خصوصية الأطفال",
+            body: [
+              "لا يجمع Dev Code أي معلومات من أي شخص، بمن فيهم الأطفال دون 13 عاماً (أو السن المعادل في نطاق اختصاصك). ولأنه لا تُجمَع أي بيانات على الإطلاق، فالتطبيق آمن للمستخدمين من جميع الأعمار."
+            ]
+          },
+          {
+            title: "7. حقوقك",
+            body: [
+              "لأن جميع البيانات تُخزَّن محلياً على جهازك وليس لدينا وصول إليها، فلديك السيطرة الكاملة في كل الأوقات. يمكنك:",
+              '<ul><li>عرض جميع البيانات وتحريرها داخل التطبيق.</li><li>تصدير نسخة احتياطية كاملة في أي وقت.</li><li>حذف المشاريع فردياً من التطبيق.</li><li>حذف كل شيء بمسح تخزين التطبيق أو إزالته.</li></ul>'
+            ]
+          },
+          {
+            title: "8. تغييرات على هذه السياسة",
+            body: [
+              "إذا غيّرنا هذه السياسة في أي وقت، ستُنشَر النسخة المحدَّثة على هذه الصفحة بتاريخ \"آخر تحديث\" جديد. لن نغيّر الوعد الأساسي: <strong>تبقى بياناتك على جهازك.</strong>"
+            ]
+          },
+          {
+            title: "9. التواصل",
+            body: [
+              'إذا كانت لديك أسئلة حول هذه السياسة، تواصل معنا على <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.'
+            ]
+          }
+        ],
+        footerContact: "لاستفسارات الخصوصية: <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a>"
+      },
+
+      fr: {
+        dir: "ltr",
+        title: "Politique de Confidentialité",
+        subtitle: "Dev Code — Éditeur HTML, CSS &amp; JS mobile",
+        lastUpdated: "Dernière mise à jour : 9 décembre 2026",
+        sections: [
+          {
+            title: "1. À propos de cette application",
+            body: [
+              "Dev Code est un éditeur de code pensé pour le mobile, qui s'exécute entièrement dans votre navigateur. Il vous permet d'écrire du HTML, du CSS et du JavaScript, de les prévisualiser en direct et d'organiser vos fichiers dans des projets locaux — sans compte, sans connexion Internet et sans synchronisation cloud."
+            ]
+          },
+          {
+            title: "2. Données collectées",
+            body: [
+              '<div class="highlight"><strong>Nous ne collectons rien.</strong> Dev Code ne collecte, ne transmet et ne partage aucune donnée personnelle.</div>',
+              "L'application n'intègre ni analyse, ni suivi, ni identifiant publicitaire, ni télémétrie d'aucune sorte.",
+              "Nous n'utilisons ni cookies, ni empreinte numérique, ni aucune autre technique d'identification."
+            ]
+          },
+          {
+            title: "3. Où sont stockées vos données",
+            body: [
+              "Toutes les données que vous créez — projets, fichiers, code et paramètres — sont stockées <strong>localement sur votre appareil</strong> via le <code>localStorage</code> du navigateur ou du WebView.",
+              "Ces données ne quittent jamais votre appareil et ne sont jamais transmises à un serveur.",
+              "Si vous désinstallez l'application ou effacez son stockage, ces données sont définitivement supprimées. Exportez une sauvegarde avant."
+            ]
+          },
+          {
+            title: "4. Sauvegarde et restauration",
+            body: [
+              "Dev Code propose une sauvegarde manuelle dans <em>Paramètres → Sauvegarde</em> :",
+              '<ul><li><strong>Exporter tout l\'espace</strong> — télécharge un fichier ZIP contenant tous vos projets.</li><li><strong>Importer depuis un ZIP</strong> — restaure des projets depuis un ZIP exporté précédemment.</li></ul>',
+              "Ces fichiers sont enregistrés là où vous le choisissez sur votre appareil et ne sont jamais téléversés par nos soins."
+            ]
+          },
+          {
+            title: "5. Tiers",
+            body: [
+              "Dev Code n'intègre aucun service tiers d'analyse, de publicité ou de suivi.",
+              "Si une version future introduit de la publicité (par exemple Google AdMob), cette politique sera mise à jour et l'annonce sera clairement faite dans l'application et sur cette page."
+            ]
+          },
+          {
+            title: "6. Vie privée des enfants",
+            body: [
+              "Dev Code ne collecte sciemment aucune information de qui que ce soit, y compris les enfants de moins de 13 ans (ou l'âge équivalent dans votre juridiction). Aucune donnée n'étant collectée, l'application convient à tous les âges."
+            ]
+          },
+          {
+            title: "7. Vos droits",
+            body: [
+              "Toutes les données étant stockées localement sur votre appareil et n'étant pas accessibles par nos soins, vous gardez le contrôle total à tout moment. Vous pouvez :",
+              '<ul><li>Consulter et modifier toutes les données dans l\'application.</li><li>Exporter une sauvegarde complète à tout moment.</li><li>Supprimer individuellement des projets depuis l\'application.</li><li>Tout supprimer en effaçant le stockage de l\'application ou en la désinstallant.</li></ul>'
+            ]
+          },
+          {
+            title: "8. Modifications de cette politique",
+            body: [
+              "En cas de changement, la version mise à jour sera publiée sur cette page avec une nouvelle date de « Dernière mise à jour ». Nous ne modifierons pas le principe fondamental : <strong>vos données restent sur votre appareil.</strong>"
+            ]
+          },
+          {
+            title: "9. Contact",
+            body: [
+              'Pour toute question : <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.'
+            ]
+          }
+        ],
+        footerContact: "Pour les demandes relatives à la vie privée : <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a>"
+      },
+
+      hi: {
+        dir: "ltr",
+        title: "गोपनीयता नीति",
+        subtitle: "Dev Code — मोबाइल HTML, CSS और JS संपादक",
+        lastUpdated: "अंतिम अद्यतन: 9 दिसंबर 2026",
+        sections: [
+          {
+            title: "1. इस ऐप के बारे में",
+            body: [
+              "Dev Code एक मोबाइल-फ़र्स्ट कोड संपादक है जो पूरी तरह आपके ब्राउज़र में चलता है। यह आपको HTML, CSS और JavaScript लिखने, उन्हें लाइव पूर्वावलोकन करने और स्थानीय प्रोजेक्ट में फ़ाइलें व्यवस्थित करने देता है — बिना किसी खाते, इंटरनेट कनेक्शन या क्लाउड सिंक के।"
+            ]
+          },
+          {
+            title: "2. हम कौन सा डेटा एकत्र करते हैं",
+            body: [
+              '<div class="highlight"><strong>हम कुछ भी एकत्र नहीं करते।</strong> Dev Code किसी भी व्यक्तिगत डेटा को एकत्र, प्रसारित या साझा नहीं करता।</div>',
+              "ऐप में कोई एनालिटिक्स, ट्रैकिंग, विज्ञापन पहचानकर्ता या किसी भी प्रकार का टेलीमेट्री नहीं है।",
+              "हम कुकीज़, फ़िंगरप्रिंटिंग या उपयोगकर्ता की पहचान करने की किसी अन्य तकनीक का उपयोग नहीं करते।"
+            ]
+          },
+          {
+            title: "3. आपका डेटा कहाँ रहता है",
+            body: [
+              "आपके द्वारा बनाया गया सारा डेटा — प्रोजेक्ट, फ़ाइलें, कोड और सेटिंग्स — ब्राउज़र या WebView के अंतर्निहित <code>localStorage</code> का उपयोग करके <strong>आपके डिवाइस पर स्थानीय रूप से</strong> संग्रहीत होता है।",
+              "यह डेटा कभी आपका डिवाइस नहीं छोड़ता और कभी किसी सर्वर पर नहीं भेजा जाता।",
+              "यदि आप ऐप को अनइंस्टॉल करते हैं या इसका स्टोरेज साफ़ करते हैं, तो यह डेटा स्थायी रूप से हट जाता है। ऐसा करने से पहले बैकअप निर्यात करें।"
+            ]
+          },
+          {
+            title: "4. बैकअप और पुनर्स्थापना",
+            body: [
+              "Dev Code <em>सेटिंग्स → बैकअप</em> में मैन्युअल बैकअप प्रदान करता है:",
+              '<ul><li><strong>पूरा कार्यक्षेत्र निर्यात करें</strong> — आपके सभी प्रोजेक्ट्स वाली एक ZIP फ़ाइल डाउनलोड करता है।</li><li><strong>ZIP से आयात करें</strong> — पहले निर्यात की गई ZIP फ़ाइल से प्रोजेक्ट पुनर्स्थापित करता है।</li></ul>',
+              "ये फ़ाइलें आपके डिवाइस पर आपके द्वारा चुनी गई जगह पर सहेजी जाती हैं और कभी हमारे द्वारा अपलोड नहीं की जातीं।"
+            ]
+          },
+          {
+            title: "5. तृतीय पक्ष",
+            body: [
+              "Dev Code किसी भी तृतीय-पक्ष एनालिटिक्स, विज्ञापन या ट्रैकिंग सेवा के साथ एकीकृत नहीं है।",
+              "यदि कोई भविष्य का संस्करण विज्ञापन (जैसे Google AdMob) पेश करता है, तो यह नीति अद्यतन की जाएगी और ऐप में और इस पृष्ठ पर स्पष्ट रूप से घोषित किया जाएगा।"
+            ]
+          },
+          {
+            title: "6. बच्चों की गोपनीयता",
+            body: [
+              "Dev Code किसी से भी, जिसमें 13 वर्ष से कम उम्र के बच्चे (या आपके क्षेत्राधिकार में समकक्ष आयु) शामिल हैं, जानबूझकर कोई जानकारी एकत्र नहीं करता। चूँकि कोई डेटा एकत्र नहीं होता, ऐप सभी आयु वर्ग के लिए सुरक्षित है।"
+            ]
+          },
+          {
+            title: "7. आपके अधिकार",
+            body: [
+              "चूँकि सारा डेटा आपके डिवाइस पर स्थानीय रूप से संग्रहीत है और हमारी उस तक पहुँच नहीं है, आपके पास हर समय पूरा नियंत्रण है। आप कर सकते हैं:",
+              '<ul><li>ऐप में सारा डेटा देखें और संपादित करें।</li><li>किसी भी समय पूरा बैकअप निर्यात करें।</li><li>ऐप से अलग-अलग प्रोजेक्ट हटाएँ।</li><li>ऐप का स्टोरेज साफ़ करके या अनइंस्टॉल करके सब कुछ हटा दें।</li></ul>'
+            ]
+          },
+          {
+            title: "8. इस नीति में परिवर्तन",
+            body: [
+              "यदि हम कभी यह नीति बदलते हैं, तो अद्यतन संस्करण इस पृष्ठ पर नई \"अंतिम अद्यतन\" तिथि के साथ प्रकाशित किया जाएगा। हम मूल वादा नहीं बदलेंगे: <strong>आपका डेटा आपके डिवाइस पर ही रहता है।</strong>"
+            ]
+          },
+          {
+            title: "9. संपर्क",
+            body: [
+              'इस नीति के बारे में प्रश्नों के लिए: <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>।'
+            ]
+          }
+        ],
+        footerContact: "गोपनीयता संबंधी पूछताछ: <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a>"
+      }
+    };
+
+    const SUPPORTED = ["en", "ar", "fr", "hi"];
+
+    function detectLang() {
+      // 1. URL ?lang=ar overrides
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get("lang");
+      if (fromUrl && SUPPORTED.includes(fromUrl.toLowerCase())) {
+        return fromUrl.toLowerCase();
+      }
+      // 2. navigator.languages preference
+      const langs = navigator.languages || [navigator.language || "en"];
+      for (const l of langs) {
+        const code = l.toLowerCase().split("-")[0];
+        if (SUPPORTED.includes(code)) return code;
+      }
+      return "en";
+    }
+
+    function render(lang) {
+      const dict = DICT[lang] || DICT.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
+      document.title = dict.title + " — Dev Code";
+      document.getElementById("title").textContent = dict.title;
+      document.getElementById("subtitle").innerHTML = dict.subtitle;
+      document.getElementById("lastUpdated").textContent = dict.lastUpdated;
+      document.getElementById("footerContact").innerHTML = dict.footerContact;
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const content = document.getElementById("content");
+      content.innerHTML = "";
+      dict.sections.forEach(function (sec) {
+        const s = document.createElement("section");
+        const h = document.createElement("h2");
+        h.textContent = sec.title;
+        s.appendChild(h);
+        sec.body.forEach(function (paragraph) {
+          const div = document.createElement("div");
+          div.innerHTML = paragraph;
+          s.appendChild(div);
+        });
+        content.appendChild(s);
+      });
+
+      // Update language switch state
+      document.querySelectorAll("[data-lang]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+      });
+    }
+
+    // Language switch handlers
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const lang = btn.dataset.lang;
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+        render(lang);
+      });
+    });
+
+    render(detectLang());
+  })();
+  </script>
+</body>
+</html>
